@@ -220,8 +220,9 @@ def reframe_clip(video_path, start, end, out_path, mode="track",
               f"crop={W}:{H},gblur=sigma=40[bg];[b]scale={W}:{H}:"
               f"force_original_aspect_ratio=decrease[fg];"
               f"[bg][fg]overlay=(W-w)/2:(H-h)/2")
-        if fallback is None and mode == "track":
-            fallback = "source already vertical — blurred-background pad used"
+        # The blurred pad is what actually happened, even when no face
+        # was found — so report it, not the stale centre-crop fallback.
+        fallback = "source already vertical — blurred-background pad used"
     elif used_mode == "track":
         vf = _crop_filter(track, sw, sh)
     elif used_mode == "split":

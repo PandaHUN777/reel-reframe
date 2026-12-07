@@ -19,10 +19,10 @@ sudo apt-get install -y ffmpeg
 brew install ffmpeg
 ```
 
-Then install the package:
+Then install the package (not on PyPI yet — install from GitHub):
 
 ```bash
-pip install reel-reframe
+pip install git+https://github.com/namankumarchotia-jpg/reel-reframe.git
 ```
 
 ## Example
@@ -32,15 +32,15 @@ from reel_reframe import reframe_clip
 
 result = reframe_clip("talk.mp4", 0, 30, "talk-vertical.mp4", mode="track")
 print(result)
-# {'path': 'talk-vertical.mp4', 'mode': 'track', 'face_track': [...],
-#  'faces_found': 42, 'fallback': None}
+# e.g. {'path': 'talk-vertical.mp4', 'mode': 'track', 'face_track': [...],
+#  'faces_found': 42, 'fallback': None} — faces_found depends on your video
 ```
 
 Or from the command line:
 
 ```bash
 reel-reframe talk.mp4 talk-vertical.mp4 --start 0 --end 30 --mode track
-# {"path": "talk-vertical.mp4", "mode": "track", "face_track": [...], "faces_found": 42, "fallback": null}
+# e.g. {"path": "talk-vertical.mp4", "mode": "track", "face_track": [...], "faces_found": 42, "fallback": null}
 ```
 
 ## Modes
