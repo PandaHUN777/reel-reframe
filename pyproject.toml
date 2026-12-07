@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reel-reframe"
+version = "0.1.0"
+description = "Reframe 16:9 video to 1080x1920 vertical, face-tracked — track, split, general, centre modes (ffmpeg; opencv optional)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "Naman Kumar Chotia", email = "namankumarchotia@gmail.com"}]
+keywords = ["reframe video", "vertical video", "9:16 converter",
+            "face tracking", "video crop", "reels converter",
+            "shorts converter", "tiktok video", "ffmpeg reframe",
+            "auto reframe", "video reframing", "vertical reels",
+            "face-tracked crop", "video editing", "creator tools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/namankumarchotia-jpg/reel-reframe"
+Repository = "https://github.com/namankumarchotia-jpg/reel-reframe"
+Issues = "https://github.com/namankumarchotia-jpg/reel-reframe/issues"
+
+[project.scripts]
+reel-reframe = "reel_reframe.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
